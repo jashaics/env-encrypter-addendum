@@ -1,0 +1,33 @@
+{
+    "name": "jashaics/env-encrypter-addendum",
+    "description": "Standalone, interactive bash/OpenSSL scripts to encrypt/decrypt .env files outside of a Laravel/Composer context. Exposes encrypt-env and decrypt-env binaries via Composer's bin mechanism.",
+    "license": "MIT",
+    "keywords": [
+        "env",
+        "encrypt",
+        "decrypt",
+        "encryption",
+        "decryption",
+        "env file",
+        "bash",
+        "openssl",
+        "dotenv"
+    ],
+    "type": "library",
+    "authors": [
+        {
+            "name": "Jacopo Viscuso",
+            "email": "jacopo.viscuso@gmail.com",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.1"
+    },
+    "bin": [
+        "encrypt-env",
+        "decrypt-env"
+    ],
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

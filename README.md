@@ -7,21 +7,62 @@ Interactive bash scripts to encrypt/decrypt `.env` files (AES-256-CBC via OpenSS
 - Bash
 - PHP CLI with the OpenSSL extension enabled (`php -r` must work)
 
-## Global install (always available)
+## Composer install (PHP/Laravel projects)
 
-On Unix-like systems, copy the scripts to `/usr/local/bin` without the `.sh` extension and make them executable:
+If your project already uses Composer, this is the easiest way to get the scripts without touching `vendor/` by hand. In your `composer.json`, append to the `repositories` array:
+
+```json
+    {
+        "type": "vcs",
+        "url": "https://github.com/jashaics/env-encrypter-addendum.git"
+    }
+```
+
+then run:
 
 ```bash
-sudo cp encrypt_env.sh /usr/local/bin/encrypt_env
-sudo cp decrypt_env.sh /usr/local/bin/decrypt_env
-sudo chmod +x /usr/local/bin/encrypt_env /usr/local/bin/decrypt_env
+composer require --dev jashaics/env-encrypter-addendum
+```
+
+Composer exposes the scripts as `encrypt-env`/`decrypt-env` binaries in `vendor/bin/`. Run them with the built-in `composer exec` (no need to reference the `vendor/` path):
+
+```bash
+composer exec encrypt-env
+composer exec decrypt-env
+```
+
+or directly:
+
+```bash
+./vendor/bin/encrypt-env
+./vendor/bin/decrypt-env
+```
+
+Optionally, add short aliases to your own `composer.json` to get `composer env-encrypt` / `composer env-decrypt`:
+
+```json
+    "scripts": {
+        "env-encrypt": "encrypt-env",
+        "env-decrypt": "decrypt-env"
+    }
+```
+
+See also [jashaics/env-encrypter](https://github.com/jashaics/env-encrypter) if you'd rather use a full `artisan env-encrypter:encrypt`/`:decrypt` Laravel package instead of standalone scripts.
+
+## Global install (always available)
+
+On Unix-like systems, copy the scripts to `/usr/local/bin` and make them executable:
+
+```bash
+sudo cp encrypt-env decrypt-env /usr/local/bin/
+sudo chmod +x /usr/local/bin/encrypt-env /usr/local/bin/decrypt-env
 ```
 
 Then from anywhere:
 
 ```bash
-encrypt_env
-decrypt_env
+encrypt-env
+decrypt-env
 ```
 
 and answer the interactive prompts.
@@ -32,9 +73,8 @@ If you don't have (or don't want) `sudo` access, copy the scripts to `~/.scripts
 
 ```bash
 mkdir -p ~/.scripts
-cp encrypt_env.sh ~/.scripts/encrypt_env
-cp decrypt_env.sh ~/.scripts/decrypt_env
-chmod +x ~/.scripts/encrypt_env ~/.scripts/decrypt_env
+cp encrypt-env decrypt-env ~/.scripts/
+chmod +x ~/.scripts/encrypt-env ~/.scripts/decrypt-env
 ```
 
 Make sure `~/.scripts` is in your `PATH` (add to `~/.bashrc` or `~/.zshrc` if needed):
@@ -46,8 +86,8 @@ export PATH="$HOME/.scripts:$PATH"
 Then from anywhere:
 
 ```bash
-encrypt_env
-decrypt_env
+encrypt-env
+decrypt-env
 ```
 
 ## Per-project usage
@@ -55,8 +95,8 @@ decrypt_env
 Copy the scripts into a project folder (root or subfolder), then from the project root:
 
 ```bash
-./<subfolder>/encrypt_env.sh
-./<subfolder>/decrypt_env.sh
+./<subfolder>/encrypt-env
+./<subfolder>/decrypt-env
 ```
 
 and answer the interactive prompts.
@@ -82,8 +122,8 @@ From there, follow the Linux instructions above (global install, `~/.scripts`, o
 3. Run the scripts from Git Bash:
 
 ```bash
-./encrypt_env.sh
-./decrypt_env.sh
+./encrypt-env
+./decrypt-env
 ```
 
 Note: the interactive file-path autocomplete may not render correctly in every terminal; if it looks off, just type the full path and press Enter.
@@ -93,3 +133,7 @@ Note: the interactive file-path autocomplete may not render correctly in every t
 - The encryption password must be at least 20 characters.
 - Store the password safely: if you lose it, the encrypted file cannot be recovered.
 - Encrypted files default to the `.encrypted` extension.
+
+## Related projects
+
+- [jashaics/env-encrypter](https://github.com/jashaics/env-encrypter) — same idea (encrypt/decrypt `.env` files for safe versioning), packaged as a Composer/Laravel package with an `artisan env-encrypter:encrypt`/`:decrypt` interface. Use this addendum when there's no Composer/Laravel stack around (bare servers, CI steps, non-PHP projects); use the Laravel package when you're already inside a Laravel/Composer project.
